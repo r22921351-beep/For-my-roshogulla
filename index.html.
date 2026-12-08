@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>For Chinu 🩷</title>
+
+<style>
+
+body {
+
+  margin:0;
+
+  background:linear-gradient(135deg,#ffe1ec,#fff8f5);
+
+  color:#684454;
+
+  font-family:Georgia,serif;
+
+  text-align:center;
+
+}
+
+.book {
+
+  max-width:550px;
+
+  margin:20px auto;
+
+  padding:22px;
+
+  background:#fffdfd;
+
+  border:2px solid #f2bfd0;
+
+  border-radius:25px;
+
+  min-height:75vh;
+
+}
+
+.page {display:none}
+
+.page.active {display:b
