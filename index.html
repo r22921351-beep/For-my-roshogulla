@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinu's Love Corner 💗</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;color:#75445b;background:linear-gradient(135deg,#fff0f6,#fff9f3 55%,#f3edff);min-height:100vh}
+header{text-align:center;padding:42px 16px 24px}h1{font: bold clamp(2.3rem,8vw,4rem) Georgia,serif;color:#ce5785;margin:12px 0}header p{margin:8px}
+main{max-width:900px;margin:auto;padding:12px 16px 50px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:#ffffffdf;border:1px solid #ffd9e7;border-radius:22px;padding:20px;box-shadow:0 8px 24px #c66b8b18}
+h2{font: bold 1.45rem Georgia,serif;color:#c64f7e;margin:0 0 12px}p{line-height:1.55}
+button,.pick{display:inline-block;border:0;border-radius:30px;padding:11px 16px;margin:5px 3px;background:#e978a1;color:white;font-weight:700;cursor:pointer}
+button.alt{background:#eee5ff;color:#805b9d}.pick{background:#eee5ff;color:#805b9d}
+.note{background:#fff5f9;border:1px dashed #f0a5bf;border-radius:16px;padding:15px;min-height:85px;white-space:pre-line}
+.small{font-size:.88rem;color:#98798a}
+audio{width:100%;margin:10px 0}
+input[type=file]{display:block;max-width:100%;margin:12px 0}
+#playfield{height:160px;background:#fff5f9;border:1px solid #ffe0e9;border-radius:16px;position:relative;overflow:hidden}
+.heart{position:absolute;font-size:32px;cursor:pointer;user-select:none}
+#pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.tile{height:58px;margin:0;padding:0;background:#eee5ff;color:#805b9d;border-radius:12px;font-size:1.4rem}
+footer{text-align:center;padding:24px;color:#b17a91}
+</style>
+</head>
+<body>
+<header>
+<div>୨୧  a tiny corner of happiness  ୨୧</div>
+<h1>Chinu's Love Corner ♡</h1>
+<p>A little page full of hearts, notes, games & happy moments ✨</p>
+<p>🌷 💗 ⭐ 🧸 💌</p>
+</header>
+<main>
+<div class="grid">
+<section class="card">
+<h2>🎵 Our little soundtrack</h2>
+<p><b>Option 1:</b> Put your legally obtained audio file in this project folder and name it <code>pal.mp3</code>.</p>
+<audio id="music" controls loop preload="none">
+  <source src="pal.mp3" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+<p class="small">If you named your song something else, change <code>pal.mp3</code> in the code to that filename.</p>
+<hr style="border:0;border-top:1px solid #f4dce6">
+<p><b>Option 2:</b> Choose an audio file from your phone. It plays locally in this browser session.</p>
+<input id="songFile" type="file" accept="audio/*">
+<p id="songStatus" class="small">No local song selected.</p>
+</section>
+<section class="card">
+<h2>💌 A letter for Chinu</h2>
+<div class="note" id="letter">Dear Chinu,
+
+May your days have little surprises, favourite songs, and many reasons to smile. Keep a little sparkle for yourself. ♡
+
+With warmth, ✿</div>
+<button id="nextLetter">Open another note</button>
+</section>
+<section class="card">
+<h2>🌸 A tiny wish</h2>
+<div class="note" id="wish">May something lovely find its way into your day. ✨</div>
+<button id="newWish">Give me a wish</button>
+</section>
+<section class="card">
+<h2>💗 Catch the hearts</h2>
+<p>Tap the hearts before the 20-second timer ends!</p>
+<p>Score: <b id="score">0</b> · Time: <b id="time">20</b>s</p>
+<div id="playfield"><span class="small" style="position:absolute;inset:0;display:grid;place-items:center">Press start to play ♡</span></div>
+<button id="start">Start game</button>
+<p class="small" id="gameMessage" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>🧸 Match the pairs</h2>
+<p>Find all four matching pairs. No timer, just fun!</p>
+<div id="pairs"></div>
+<p class="small" id="pairMessage" aria-live="polite">Find the matching pairs.</p>
+<button class="alt" id="shuffle">Shuffle again</button>
+</section>
+<section class="card">
+<h2>✧ A little reminder ✧</h2>
+<div class="note">You deserve kind words, peaceful moments, and space to grow at your own pace. ♡</div>
+<p style="text-align:center;font-size:1.7rem">♡ ✿ ☁︎ ✧ 🌷</p>
+</section>
+</div>
+</main>
+<footer>made with pastel pixels & little daydreams · Chinu ♡</footer>
+<script>
+const letters=[
+"Dear Chinu,\\n\\nMay your playlist always have the right song and your day a little sparkle. ♡",
+"Hi, sunshine!\\n\\nHere's a pocket-sized reminder to be gentle with yourself today. 🌷",
+"To Chinu,\\n\\nI hope today brings a small surprise and a big reason to smile. ✨",
+"Dear you,\\n\\nSending a handful of flowers and a cloud of calm. ୨୧"
+];
+const wishes=["A lovely surprise might be closer than you think. ✨","May your favourite song find you at the right moment. ♡","You deserve kindness, especially from yourself. 🌷","Leave a little room today for something fun! 💗"];
+document.getElementById('nextLetter').addEventListener('click',()=>document.getElementById('letter').textContent=letters[Math.floor(Math.random()*letters.length)]);
+document.getElementById('newWish').addEventListener('click',()=>document.getElementById('wish').textContent=wishes[Math.floor(Math.random()*wishes.length)]);
+
+// Local phone upload: select a file, then use the native audio controls.
+const audio=document.getElementById('music'), picker=document.getElementById('songFile');
+let localAudioUrl=null;
+picker.addEventListener('change',()=>{
+ const file=picker.files && picker.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('audio/')){document.getElementById('songStatus').textContent='Please choose an audio file.';return;}
+ if(localAudioUrl)URL.revokeObjectURL(localAudioUrl);
+ localAudioUrl=URL.createObjectURL(file);
+ audio.pause();audio.removeAttribute('src');audio.querySelector('source')?.remove();audio.src=localAudioUrl;audio.load();
+ document.getElementById('songStatus').textContent='Ready: '+file.name+' — press play above.';
+});
+
+// Catch-the-hearts game
+let score=0,remaining=20,timer=null,spawn=null;
+const field=document.getElementById('playfield');
+function putHeart(){
+ field.innerHTML='';
+ const h=document.createElement('button');h.className='heart';h.textContent=['💗','💖','💕','💘'][Math.floor(Math.random()*4)];
+ h.style.left=(5+Math.random()*82)+'%';h.style.top=(8+Math.random()*65)+'%';h.setAttribute('aria-label','Catch heart');
+ h.addEventListener('click',()=>{score++;document.getElementById('score').textContent=score;putHeart()});field.appendChild(h);
+}
+document.getElementById('start').addEventListener('click',()=>{
+ clearInterval(timer);clearInterval(spawn);score=0;remaining=20;
+ document.getElementById('score').textContent=score;document.getElementById('time').textContent=remaining;
+ document.getElementById('gameMessage').textContent='Catch as many as you can!';
+ putHeart();spawn=setInterval(putHeart,1000);
+ timer=setInterval(()=>{remaining--;document.getElementById('time').textContent=remaining;if(remaining<=0){clearInterval(timer);clearInterval(spawn);field.innerHTML='<span style="position:absolute;inset:0;display:grid;place-items:center">Time is up! ♡</span>';document.getElementById('gameMessage').textContent='You caught '+score+' hearts!';}},1000);
+});
+
+// Matching-pairs game
+const faces=['🌷','💗','⭐','🧸','🌷','💗','⭐','🧸'];let first=null,locked=false,found=0;
+function setupPairs(){
+ const area=document.getElementById('pairs');area.innerHTML='';first=null;locked=false;found=0;
+ document.getElementById('pairMessage').textContent='Find the matching pairs.';
+ [...faces].sort(()=>Math.random()-.5).forEach(face=>{
+  const b=document.createElement('button');b.className='tile';b.textContent='?';b.dataset.face=face;
+  b.addEventListener('click',()=>{
+   if(locked||b.disabled||b.classList.contains('revealed'))return;
+   b.textContent=face;b.classList.add('revealed');
+   if(!first){first=b;return;}
+   if(first.dataset.face===b.dataset.face){first.disabled=true;b.disabled=true;first=null;found++;if(found===4)document.getElementById('pairMessage').textContent='All pairs found! Lovely work! 💗';}
+   else{locked=true;const previous=first;first=null;setTimeout(()=>{previous.textContent='?';b.textContent='?';previous.classList.remove('revealed');b.classList.remove('revealed');locked=false;},650);}
+  });area.appendChild(b);
+ });
+}
+document.getElementById('shuffle').addEventListener('click',setupPairs);setupPairs();
+</script>
+</body>
+</html>
